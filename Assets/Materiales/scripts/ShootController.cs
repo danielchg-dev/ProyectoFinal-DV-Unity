@@ -160,6 +160,8 @@ public class ShootController : MonoBehaviour
             float k = 1f - t / duracion;                     // va de 1 a 0
             gunLine.widthMultiplier = anchoRayo * (1f + 2f * k);
             if (luzOjos != null) luzOjos.intensity = 6f * k; // destello de los ojos
+            // El inicio del rayo sigue a los ojos mientras se ve: si el jugador camina, no queda atrás atravesándolo
+            if (ojos != null) gunLine.SetPosition(0, ojos.position);
             yield return null;
         }
         gunLine.widthMultiplier = anchoRayo;                 // deja el ancho como estaba

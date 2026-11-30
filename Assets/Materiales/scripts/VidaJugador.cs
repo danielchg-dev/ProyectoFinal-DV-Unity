@@ -33,7 +33,7 @@ public class VidaJugador : MonoBehaviour
         ActualizarUI();                                        // Refresca el número y la barra
 
         if (sonidoDanio != null)
-            AudioSource.PlayClipAtPoint(sonidoDanio, transform.position);   // Suena el golpe
+            Sonido.Reproducir(sonidoDanio, transform.position, 1f, 0.1f);   // Suena el golpe (casi 2D: es el jugador)
 
         if (vidaActual == 0) Morir();                          // Si llegó a 0, muere
     }

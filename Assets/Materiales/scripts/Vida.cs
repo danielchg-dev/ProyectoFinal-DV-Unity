@@ -46,7 +46,7 @@ public class Vida : MonoBehaviour
             Instantiate(deathEffect, transform.position, Quaternion.identity);  // crea la explosión
 
         if (deathSound != null)
-            AudioSource.PlayClipAtPoint(deathSound, transform.position);         // reproduce el sonido
+            Sonido.Reproducir(deathSound, transform.position, 1f);               // reproduce el sonido (fuerte y claro)
 
         if (hasDeathAnimation && animator != null)       // si es enemigo con animación
         {

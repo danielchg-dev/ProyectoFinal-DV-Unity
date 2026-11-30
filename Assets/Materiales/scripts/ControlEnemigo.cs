@@ -105,7 +105,7 @@ public class ControlEnemigo : MonoBehaviour
     {
         animator.SetTrigger("Atacar");     // Lanza la animación de descarga eléctrica
         if (sonidoAtaque != null)
-            AudioSource.PlayClipAtPoint(sonidoAtaque, transform.position);
+            Sonido.Reproducir(sonidoAtaque, transform.position, 1f);   // fuerte y claro, para que se note el ataque
 
         yield return new WaitForSeconds(retrasoGolpe);   // Espera al momento del "golpe" en la animación
 
