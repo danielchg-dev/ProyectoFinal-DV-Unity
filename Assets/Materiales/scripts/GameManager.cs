@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
     private int enemigosRestantes = 0;     // Cuántos enemigos quedan vivos en el nivel
     private bool enZonaFinal = false;      // ¿El jugador está parado en la zona final?
 
+    public int EnemigosRestantes { get { return enemigosRestantes; } }   // Lo lee el helicóptero del Nivel 2
+
     // "static" = la variable pertenece a la CLASE y no a un objeto, así que sobrevive al cambio de escena.
     // Guarda el puntaje con el que empezó el nivel actual (para pasarlo del Nivel 1 al Nivel 2).
     private static int puntajeAlIniciarNivel = 0;
@@ -96,7 +98,7 @@ public class GameManager : MonoBehaviour
             if (!requiereZonaFinal || enZonaFinal)
                 NivelCompletado();                   // ...¡ganó el nivel!
             else
-                MostrarMensaje("¡Robots eliminados! Corre al helipuerto", 5f);   // Falta llegar a la zona final
+                MostrarMensaje("Zona despejada. El helicóptero está aterrizando", 5f);   // Falta llegar a la zona final
         }
     }
 
@@ -107,7 +109,7 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
         enZonaFinal = true;
         if (enemigosRestantes <= 0) NivelCompletado();                         // Ya no hay enemigos: gana
-        else MostrarMensaje("Aún quedan " + enemigosRestantes + " robots de seguridad", 3f);   // Todavía no
+        else MostrarMensaje("El helicóptero no aterrizará: quedan " + enemigosRestantes + " agentes de Voltra", 3f);   // Todavía no
     }
 
     public void JugadorSalioDeZonaFinal()            // El jugador salió de la zona final
