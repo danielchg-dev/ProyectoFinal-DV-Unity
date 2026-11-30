@@ -21,6 +21,8 @@ public class ControlEnemigo : MonoBehaviour
     public AudioClip[] sonidosPasos;       // Pasos metálicos (opcional). Los dispara la animación de caminar/correr
     [Range(0, 1)] public float volumenPasos = 0.4f;
 
+    [HideInInspector] public bool registradoPorSpawner = false;   // Si lo creó el SpawnerEnemigos, ya está contado
+
     private NavMeshAgent agente;           // El agente de navegación (calcula la ruta con A*)
     private Animator animator;             // El Animator de Kyle (parámetros Velocidad, Atacar, Morir)
     private Vida vida;                     // Su resistencia a los rayos (script de Sebastián)
@@ -42,8 +44,8 @@ public class ControlEnemigo : MonoBehaviour
             vidaJugador = j.GetComponent<VidaJugador>();
         }
 
-        if (GameManager.Instance != null)
-            GameManager.Instance.RegistrarEnemigo();   // Se suma a la cuenta de enemigos del nivel
+        if (GameManager.Instance != null && !registradoPorSpawner)
+            GameManager.Instance.RegistrarEnemigo();   // Se suma a la cuenta de enemigos del nivel (si lo pusieron a mano)
     }
 
     void Update()                          // Se ejecuta cada frame

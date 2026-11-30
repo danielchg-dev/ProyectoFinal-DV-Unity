@@ -53,7 +53,12 @@ public class PlayerAnimation : MonoBehaviour
 
     void OnDisable()
     {
-        controls.Player.Disable();
+        controls.Disable();                  // Apaga TODO el input (Player + UI): si solo se apaga Player, Unity avisa de una fuga
+    }
+
+    void OnDestroy()
+    {
+        controls.Dispose();                  // Libera el input al destruir el objeto (por ejemplo al reiniciar la escena)
     }
 }
 
