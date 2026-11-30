@@ -28,8 +28,13 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI victoryText;    // Texto del panel de victoria
     public float nextLevelDelay = 4f;      // Segundos entre "Nivel completado" y cargar el siguiente nivel
 
+    [Header("Zona final (opcional)")]
+    public bool requiereZonaFinal = false; // Nivel 2: además de destruir a todos, hay que llegar al helipuerto
+    public TextMeshProUGUI mensajeText;    // Texto para mensajes temporales ("Corre al helipuerto", etc.)
+
     private bool isGameOver = false;       // Bandera: evita disparar el game over varias veces
     private int enemigosRestantes = 0;     // Cuántos enemigos quedan vivos en el nivel
+    private bool enZonaFinal = false;      // ¿El jugador está parado en la zona final?
 
     // "static" = la variable pertenece a la CLASE y no a un objeto, así que sobrevive al cambio de escena.
     // Guarda el puntaje con el que empezó el nivel actual (para pasarlo del Nivel 1 al Nivel 2).
@@ -53,6 +58,7 @@ public class GameManager : MonoBehaviour
         UpdateEnemiesUI();                 // Muestra los enemigos restantes
         if (gameOverPanel != null) gameOverPanel.SetActive(false);  // Oculta el mensaje al arrancar
         if (victoryPanel != null) victoryPanel.SetActive(false);    // Oculta el panel de victoria al arrancar
+        if (mensajeText != null) mensajeText.gameObject.SetActive(false);  // Oculta los mensajes temporales
     }
 
     void Update()                          // Se ejecuta en cada frame
@@ -86,7 +92,41 @@ public class GameManager : MonoBehaviour
         enemigosRestantes--;                         // Un enemigo menos
         UpdateEnemiesUI();                           // Actualiza el texto
         if (enemigosRestantes <= 0 && !isGameOver)   // Si ya no queda ninguno (y el jugador sigue vivo)...
-            NivelCompletado();                       // ...¡ganó el nivel!
+        {
+            if (!requiereZonaFinal || enZonaFinal)
+                NivelCompletado();                   // ...¡ganó el nivel!
+            else
+                MostrarMensaje("¡Robots eliminados! Corre al helipuerto", 5f);   // Falta llegar a la zona final
+        }
+    }
+
+    // ---------- Zona final (la llama el script ZonaFinal) ----------
+
+    public void JugadorEnZonaFinal()                 // El jugador entró a la zona final
+    {
+        if (isGameOver) return;
+        enZonaFinal = true;
+        if (enemigosRestantes <= 0) NivelCompletado();                         // Ya no hay enemigos: gana
+        else MostrarMensaje("Aún quedan " + enemigosRestantes + " robots de seguridad", 3f);   // Todavía no
+    }
+
+    public void JugadorSalioDeZonaFinal()            // El jugador salió de la zona final
+    {
+        enZonaFinal = false;
+    }
+
+    public void MostrarMensaje(string texto, float segundos)   // Mensaje temporal en el centro de la pantalla
+    {
+        if (mensajeText == null) return;
+        mensajeText.text = texto;
+        mensajeText.gameObject.SetActive(true);
+        CancelInvoke(nameof(OcultarMensaje));        // Si había otro mensaje, reinicia el tiempo
+        Invoke(nameof(OcultarMensaje), segundos);
+    }
+
+    void OcultarMensaje()
+    {
+        if (mensajeText != null) mensajeText.gameObject.SetActive(false);
     }
 
     void UpdateEnemiesUI()                           // Refresca el texto de enemigos restantes
@@ -97,6 +137,7 @@ public class GameManager : MonoBehaviour
     void NivelCompletado()                           // Todos los enemigos destruidos
     {
         isGameOver = true;                           // Detiene la revisión de caída mientras se muestra el mensaje
+        CancelInvoke(nameof(OcultarMensaje)); OcultarMensaje();             // Quita cualquier mensaje temporal
         int siguiente = SceneManager.GetActiveScene().buildIndex + 1;      // Índice de la siguiente escena del build
         bool haySiguiente = siguiente < SceneManager.sceneCountInBuildSettings;
 
