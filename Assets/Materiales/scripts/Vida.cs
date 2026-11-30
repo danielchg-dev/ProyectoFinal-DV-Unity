@@ -21,6 +21,8 @@ public class Vida : MonoBehaviour
 
     private bool isDead = false;       // evita destruirlo dos veces
 
+    public bool EstaMuerto { get { return isDead; } }  // otros scripts (ControlEnemigo) preguntan si ya murió
+
     void Awake()
     {
         currentHealth = maxHealth;     // arranca con la vida completa
