@@ -65,7 +65,7 @@ Los **robots de seguridad** de la fábrica lo persiguen para desactivarlo. El ro
 ## 2. Reglas de colaboración (para evitar conflictos de merge)
 
 1. **Nadie abre ni guarda la escena del otro.** Si Unity marca la escena ajena con `*`, se cierra **sin guardar**.
-2. **Cada script tiene un dueño** (tabla de la sección 5). Si necesitas un cambio en un script que no es tuyo, se lo pides a su dueño.
+2. **Cada script tiene un dueño** (tabla de la sección 5). Si necesitas un cambio en un script que no es tuyo, se lo pides a su dueño. **Hasta el Hito 1, solo Daniel edita `GameManager.cs` y `Vida.cs`**, porque les está añadiendo cosas.
 3. **Archivos de proyecto compartidos:** antes de tocarlos se avisa por chat, se hace commit y push enseguida, y el otro hace pull.
    - `ProjectSettings/TagManager.asset` (tags y capas).
    - `ProjectSettings/EditorBuildSettings.asset` (escenas del build).
@@ -131,7 +131,7 @@ Assets/
 | Script | Dueño | Estado | Qué hace |
 |---|---|---|---|
 | `ShootController` | Sebastián | ✔ hecho | Hace el raycast contra la capa `Shootable` con LineRenderer y luz, reproduce el sonido del disparo y del impacto, las partículas en el punto de impacto, y llama a `Vida.TakeDamage()`. |
-| `Vida` | Sebastián | ✔ hecho | Lleva la resistencia del objeto que recibe los rayos (obstáculo o enemigo). Al morir suma puntos, crea la explosión, suena y hace la animación de morir si es enemigo. |
+| `Vida` | Sebastián (Daniel le añade la propiedad pública `EstaMuerto`) | ✔ hecho | Lleva la resistencia del objeto que recibe los rayos (obstáculo o enemigo). Al morir suma puntos, crea la explosión, suena y hace la animación de morir si es enemigo. |
 | `GameManager` | Sebastián (Daniel le añade lo de la tabla) | ✔ base | Guarda el puntaje (singleton). La caída se detecta por altura (`fallThreshold`) y muestra el panel de Game Over, con reinicio a los 10 s. **Por añadir (Daniel):** contar los enemigos restantes, pasar al Nivel 2 o mostrar "¡Escapaste!", conservar el puntaje entre niveles y el Game Over por vida en 0. |
 | `ControlEnemigo` | Daniel | pendiente | Usa `NavMeshAgent` para perseguir al jugador con animación de caminar o correr. Si está cerca, hace la animación de atacar y le quita vida al jugador. Se detiene cuando `Vida` lo mata. |
 | `VidaJugador` | Daniel | pendiente | Lleva la vida del jugador (0 a 100), muestra el número y la barra del HUD, y cuando llega a 0 llama a `GameManager.GameOver()`. |
