@@ -142,12 +142,19 @@ Assets/
 |---|---|---|---|
 | `ShootController` | Sebastián | ✔ hecho | Hace el raycast contra la capa `Shootable` con LineRenderer y luz, reproduce el sonido del disparo y del impacto, las partículas en el punto de impacto, y llama a `Vida.TakeDamage()`. |
 | `Vida` | Sebastián (Daniel le añade la propiedad pública `EstaMuerto`) | ✔ hecho | Lleva la resistencia del objeto que recibe los rayos (obstáculo o enemigo). Al morir suma puntos, crea la explosión, suena y hace la animación de morir si es enemigo. |
-| `GameManager` | Sebastián (Daniel le añade lo de la tabla) | ✔ base | Guarda el puntaje (singleton). La caída se detecta por altura (`fallThreshold`) y muestra el panel de Game Over, con reinicio a los 10 s. **Por añadir (Daniel):** contar los enemigos restantes, pasar al Nivel 2 o mostrar "¡Escapaste!", conservar el puntaje entre niveles y el Game Over por vida en 0. |
-| `ControlEnemigo` | Daniel | pendiente | Usa `NavMeshAgent` para perseguir al jugador con animación de caminar o correr. Si está cerca, hace la animación de atacar y le quita vida al jugador. Se detiene cuando `Vida` lo mata. |
-| `VidaJugador` | Daniel | pendiente | Lleva la vida del jugador (0 a 100), muestra el número y la barra del HUD, y cuando llega a 0 llama a `GameManager.GameOver()`. |
+| `GameManager` | Sebastián + Daniel | ✔ Hito 1 | Guarda el puntaje (singleton). La caída se detecta por altura (`fallThreshold`) y muestra el panel de Game Over, con reinicio a los 10 s. **Añadido en el Hito 1:** cuenta los enemigos (`RegistrarEnemigo` / `EnemigoEliminado`), al llegar a 0 muestra `victoryPanel` y carga la siguiente escena del build (o muestra "¡Escapaste!" en la última), conserva el puntaje entre niveles (`static`) y evita disparar el Game Over dos veces. Campos nuevos opcionales: `enemiesText`, `victoryPanel`, `victoryText`, `nextLevelDelay`. |
+| `ControlEnemigo` | Daniel | ✔ Hito 1 | Usa `NavMeshAgent` para perseguir al jugador (tag `Player`) con el Blend Tree quieto/caminar/correr. A menos de `distanciaAtaque` se detiene, gira, lanza la animación `Atacar` y con una co-rutina le quita `danio` al jugador. Cuando `Vida.EstaMuerto`, apaga el agente y avisa al GameManager. Recibe los Animation Events `OnFootstep` y `OnLand`. |
+| `VidaJugador` | Daniel | ✔ Hito 1 | Va en el `PlayerArmature`. Lleva la vida (0 a 100) y la muestra en `textoVida` y en la `barraVida` (ProgressBar). Al llegar a 0 apaga el `ThirdPersonController` y llama a `GameManager.GameOver()`. |
 | `SpawnerEnemigos` | Daniel | pendiente | Genera 10 enemigos en 5 `SpawnPoint` elegidos al azar (Nivel 2). |
 | `PlataformaMovil` | Daniel | pendiente | Va y vuelve entre dos puntos, y lleva encima al jugador (`CharacterController.Move(delta)`). |
 | `playerController`, `ColectObjects`, `CubeController`, `Rotador`, `CameraController` | – | heredados de clase | **No se usan en el juego final.** Se pueden borrar al final. |
+
+### Hito 1: cómo poner enemigos y la vida del jugador en un nivel
+1. **Enemigos:** arrastra `Assets/Prefab/Enemigo.prefab` sobre las plataformas anchas. Ya trae: capa `Shootable`, `CapsuleCollider`, `NavMeshAgent`, `Vida` (2 rayos, 20 puntos, explosión WarFX, animación *Morir*) y `ControlEnemigo`. **No le pongas el tag `Player`.**
+2. **NavMesh:** crea un GameObject vacío `NavMesh`, ponle el componente **`NavMeshSurface`** (*Collect Objects = All*, *Use Geometry = Physics Colliders*) y pulsa **Bake**. Las plataformas necesitan collider. Vuelve a hornear si mueves las plataformas.
+3. **Vida del jugador:** al `PlayerArmature` agrégale **`VidaJugador`**. En el Canvas pon un **TextMeshPro** ("Vida: 100") y el prefab **`Assets/ProgressBar/UI ProgressBar`**, y arrástralos a `textoVida` y `barraVida`. En el ProgressBar asigna `Sound = beep` (la alerta de vida baja) y un `Bar Back Ground Color` oscuro (nada blanco).
+4. **GameManager:** opcionalmente asigna `enemiesText` (texto "Enemigos: N"), `victoryPanel` y `victoryText` (panel "¡Nivel completado!"). Pon `messageDelay` en 1–2 s.
+5. **Build:** `Nivel1` debe ser la escena 0 y `Nivel2` la escena 1, para que al ganar el Nivel 1 se cargue el Nivel 2.
 
 ### Cómo se arma cada nivel con los scripts
 1. **Jugador:** `PlayerArmature` con su material oscuro, el hijo `Shoot` con `ShootController` y, cuando exista, `VidaJugador`.
