@@ -31,8 +31,18 @@ Los **robots de seguridad** de la fábrica lo persiguen para desactivarlo. El ro
 | Obstáculos | Puertas de seguridad, barriles, cajas de piezas, robots a medio armar | Antenas, paneles solares, rejas, generadores |
 | Música | Industrial / electrónica tensa | Synthwave / electrónica épica con lluvia |
 
-- **Jugador:** el robot consciente. Se usa el modelo **Y Bot de Mixamo** (ya está en `Assets/Mixamo`) sobre el `PlayerArmature`, con un material de color (nunca blanco).
-- **Enemigos:** los robots de seguridad (*Cyborg Character*, *Survivalist* o similar) en los dos niveles. Las animaciones de caminar, atacar y morir se sacan de Mixamo si el modelo no las trae.
+### Personajes (decidido: solo se usa el paquete *First Person + Third Person Character Controllers*, que ya está en `Assets/Starter Assets`)
+- **Jugador = `PlayerArmature`** (`Starter Assets/Runtime/ThirdPersonController/Prefabs/PlayerArmature.prefab`): el robot consciente. El material original es gris claro, casi blanco, así que se usa una **variante oscura con detalles emisivos cian** (`Assets/Materiales/Jugador_*.mat`). No se usa el Y Bot.
+- **Enemigos = Space Robot Kyle** (`Starter Assets/Runtime/SpaceRobotKyle/Prefabs/KyleRobot.prefab`): los robots de seguridad, en los dos niveles. Su prefab `Enemigo` está en `Assets/Prefab/`.
+- **Animaciones de Kyle** (rig Humanoid):
+
+| Estado | Clip |
+|---|---|
+| Quieto | `Starter Assets/.../Animations/Stand--Idle` |
+| Caminar o perseguir | `Starter Assets/.../Animations/Locomotion--Walk_N` y `Locomotion--Run_N` |
+| Atacar (descarga eléctrica) | `Kevin Iglesias/.../HumanM@MagicAttackDirect1H01_R` |
+| Recibir golpe (opcional) | `Kevin Iglesias/.../HumanM@CastingDamage01` |
+| Morir | Mixamo, *"Dying"* (FBX for Unity, Without Skin) → `Assets/Nivel2/Animaciones/` |
 
 ---
 
@@ -117,7 +127,7 @@ Assets/
 
 ### Paquetes por importar
 - **ProgressBar Pack**: la barra de vida (Daniel).
-- **El enemigo** con sus animaciones: Daniel.
+- **La animación de morir** de Kyle, desde Mixamo (Daniel).
 - **Nivel 2:** azotea o ciudad de noche, con skybox nocturno y lluvia (Daniel). Para buscar: *"rooftop"*, *"cyberpunk city"*, *"night skybox"*, *"rain"*.
 
 ### Notas de Unity 6
@@ -140,7 +150,7 @@ Assets/
 | `playerController`, `ColectObjects`, `CubeController`, `Rotador`, `CameraController` | – | heredados de clase | **No se usan en el juego final.** Se pueden borrar al final. |
 
 ### Cómo se arma cada nivel con los scripts
-1. **Jugador:** `PlayerArmature` con el Y Bot, el hijo `Shoot` con `ShootController` y, cuando exista, `VidaJugador`.
+1. **Jugador:** `PlayerArmature` con su material oscuro, el hijo `Shoot` con `ShootController` y, cuando exista, `VidaJugador`.
 2. **GameManager** en la escena, con el texto del puntaje, el panel de Game Over y el `fallThreshold` ajustado a la altura del nivel.
 3. **Obstáculos:** un modelo del Asset Store con collider **sin** *Is Trigger*, la capa `Shootable` y el script `Vida` (`maxHealth` 1 o 3, `scoreValue` 10, `deathEffect` de WarFX y `deathSound`).
 4. **Enemigos:** el prefab `Enemigo` sobre plataformas anchas, y un **`NavMeshSurface`** horneado. Para que los enemigos crucen huecos se usan `NavMesh Link`, o cada enemigo se queda en su plataforma.
