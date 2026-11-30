@@ -160,7 +160,7 @@ MonoBehaviour:
   hasDeathAnimation: 1
   animator: {fileID: 2657814031557897036}
   deathTrigger: Morir
-  destroyDelay: 4.5
+  destroyDelay: 6
 --- !u!114 &6011249925542574207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,3 +191,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 274649b0e221539409070ebf6c18918b, type: 3}
   - {fileID: 8300000, guid: a3194b8bbc96ef84fab1f98f4b7dae3e, type: 3}
   volumenPasos: 0.4
+  registradoPorSpawner: 0

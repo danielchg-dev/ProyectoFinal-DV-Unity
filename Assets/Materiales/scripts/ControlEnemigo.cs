@@ -58,6 +58,7 @@ public class ControlEnemigo : MonoBehaviour
                 muerteAvisada = true;
                 if (agente.isOnNavMesh) agente.isStopped = true;   // Deja de caminar
                 agente.enabled = false;                            // Ya no usa la NavMesh
+                PegarAlPiso();                                     // Cae acostado sobre el techo, no en el aire
                 if (GameManager.Instance != null)
                     GameManager.Instance.EnemigoEliminado();       // Un enemigo menos en el nivel
             }
@@ -127,6 +128,16 @@ public class ControlEnemigo : MonoBehaviour
     }
 
     void OnLand(AnimationEvent evento) { }   // Evento de aterrizaje del salto: el enemigo no salta
+
+    void PegarAlPiso()                     // Baja al enemigo hasta la superficie que tiene debajo (rayo hacia abajo)
+    {
+        RaycastHit hit;
+        Vector3 origen = transform.position + Vector3.up * 1f;
+        // Ignora la capa Shootable (otros enemigos y obstáculos) para encontrar el techo/plataforma
+        int mascara = ~LayerMask.GetMask("Shootable");
+        if (Physics.Raycast(origen, Vector3.down, out hit, 3f, mascara, QueryTriggerInteraction.Ignore))
+            transform.position = new Vector3(transform.position.x, hit.point.y, transform.position.z);
+    }
 
     void MirarAlJugador()                  // Gira suavemente hacia el jugador (solo en el plano horizontal)
     {
