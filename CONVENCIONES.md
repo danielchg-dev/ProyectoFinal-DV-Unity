@@ -147,7 +147,7 @@ Assets/
 | `VidaJugador` | Daniel | ✔ Hito 1 | Va en el `PlayerArmature`. Lleva la vida (0 a 100) y la muestra en `textoVida` y en la `barraVida` (ProgressBar). Al llegar a 0 apaga el `ThirdPersonController` y llama a `GameManager.GameOver()`. |
 | `SpawnerEnemigos` | Daniel | pendiente | Genera 10 enemigos en 5 `SpawnPoint` elegidos al azar (Nivel 2). |
 | `PlataformaMovil` | Daniel | pendiente | Va y vuelve entre dos puntos, y lleva encima al jugador (`CharacterController.Move(delta)`). |
-| `playerController`, `ColectObjects`, `CubeController`, `Rotador`, `CameraController` | – | heredados de clase | **No se usan en el juego final.** Se pueden borrar al final. |
+| `playerController`, `ColectObjects`, `CubeController`, `Rotador`, `CameraController`, `PlayerAnimation` | – | 🗑️ borrados | Restos de clase que ya no usaba ninguna escena (junto con `Rotar.unity` y `CollectableObject.prefab`). |
 
 ### Hito 1: cómo poner enemigos y la vida del jugador en un nivel
 1. **Enemigos:** arrastra `Assets/Prefab/Enemigo.prefab` sobre las plataformas anchas. Ya trae: capa `Shootable`, `CapsuleCollider`, `NavMeshAgent`, `Vida` (2 rayos, 20 puntos, explosión WarFX, animación *Morir*) y `ControlEnemigo`. **No le pongas el tag `Player`.**
